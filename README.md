@@ -44,7 +44,11 @@ Check out [more examples](examples).
 - [x] Restricted even/odd polynomials
 - [ ] Optimizing for relative error
 - [ ] Rational polynomial approximation
+
+## Improvements
+
 - [ ] More robust solvers
+- [ ] Replace sympy dependency for custom [automatic differentiation](https://github.com/ziap/autodiff)
 
 ## License
 
