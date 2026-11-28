@@ -15,6 +15,7 @@
           # User libraries
           python-pkgs.sympy
           python-pkgs.mpmath
+          python-pkgs.ruff
         ]))
 
         pkgs.pyright

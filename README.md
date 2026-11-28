@@ -16,8 +16,8 @@ from remez.approximator import Polynomial
 
 mp.prec = 256
 
-x = sy.Symbol('x')
-target = Function.from_sympy(x, 2 ** x)
+x = sy.Symbol("x")
+target = Function.from_sympy(x, 2**x)
 
 result = remez(target, Polynomial, Bound(-1, 1), 4)
 

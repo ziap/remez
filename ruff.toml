@@ -1,0 +1,5 @@
+target-version = "py314"
+
+[format]
+indent-style = "tab"
+line-ending = "lf"
