@@ -14,22 +14,22 @@ if TYPE_CHECKING:
 
 
 @dataclass(slots=True, frozen=True)
-class Config:
-  cls: type[Approximator]
+class Config[T: Approximator]:
+  cls: type[T]
   target: Function
   bound: Bound
 
 
 @dataclass(slots=True, frozen=True)
-class Snapshot:
+class Snapshot[T: Approximator]:
   config: Config
   points: list[mpf]
-  approximator: Approximator
+  approximator: T
   error: mpf
   prev_bound: mpf
 
   @classmethod
-  def with_roots(cls, config: Config, poly: Approximator, roots: list):
+  def with_roots(cls, config: Config, poly: T, roots: list):
     extremas = []
 
     fn = poly.error_derivative(config.target)
@@ -70,7 +70,7 @@ class Snapshot:
     )
 
   @classmethod
-  def init(cls, target: Function, approximator_cls: type[Approximator], bound: Bound, n_terms: int):
+  def init(cls, target: Function, approximator_cls: type[T], bound: Bound, n_terms: int):
     config = Config(cls=approximator_cls, target=target, bound=bound)
     approximator, roots = config.cls.interpolate(config.target, n_terms, bound)
     return cls.with_roots(config=config, poly=approximator, roots=roots)
@@ -96,13 +96,13 @@ def noop(_: Snapshot):
   pass
 
 
-def remez(
+def remez[T: Approximator](
   target: Function,
-  approximator_cls: type[Approximator],
+  approximator_cls: type[T],
   bound: Bound,
   n_terms: int,
   callback: Callable[[Snapshot], None] = noop,
-) -> Approximator:
+) -> T:
   tol = mp.eps * 1024
   approx = Snapshot.init(target, approximator_cls, bound, n_terms)
   callback(approx)
